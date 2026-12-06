@@ -1,0 +1,212 @@
+MYSQL BASICS AND KEYWORDS
+=========================
+
+This guide covers common MySQL keywords and functions using the
+classicmodels sample database. It is not a complete list of all SQL
+keywords; keywords and syntax can vary between databases and versions.
+
+Official MySQL keyword list:
+https://dev.mysql.com/doc/refman/8.4/en/keywords.html
+
+
+1. DATABASE AND TABLE OPERATIONS
+--------------------------------
+
+CREATE       Creates a database, table, or another object.
+ALTER        Changes the structure of an existing object.
+DROP         Deletes an object and its contents.
+TRUNCATE     Removes all rows from a table.
+USE          Selects the database to work with.
+SHOW         Displays databases, tables, or other information.
+DESCRIBE     Displays a table's columns and their details.
+
+Examples:
+
+  USE classicmodels;
+  SHOW TABLES;
+  DESCRIBE customers;
+
+Warning: DROP permanently removes the selected object and its contents.
+TRUNCATE removes all rows and causes an implicit commit in MySQL.
+
+
+2. READING DATA
+---------------
+
+SELECT       Chooses the columns to retrieve.
+FROM         Specifies the table to read.
+DISTINCT     Removes duplicate results.
+WHERE        Filters rows.
+ORDER BY     Sorts results.
+ASC          Sorts in ascending order.
+DESC         Sorts in descending order.
+LIMIT        Restricts the number of returned rows.
+OFFSET       Skips a number of rows.
+AS           Gives a column or table an alternative name (alias).
+
+Example:
+
+  SELECT DISTINCT country
+  FROM customers
+  ORDER BY country ASC
+  LIMIT 10;
+
+This displays up to 10 different countries in alphabetical order.
+
+
+3. FILTERING CONDITIONS
+-----------------------
+
+AND          Requires both conditions to be true.
+OR           Requires at least one condition to be true.
+NOT          Reverses a condition.
+IN           Matches any value in a list.
+BETWEEN      Matches a value within an inclusive range.
+LIKE         Matches a text pattern.
+IS NULL      Finds missing values.
+IS NOT NULL  Finds values that are not missing.
+EXISTS       Checks whether a subquery returns any rows.
+
+Example:
+
+  SELECT customerName, country
+  FROM customers
+  WHERE country IN ('USA', 'France')
+    AND customerName LIKE 'A%';
+
+This finds customers in the USA or France whose names start with A.
+In a LIKE pattern, % matches any number of characters and _ matches
+one character.
+
+
+4. ADDING, CHANGING, AND DELETING ROWS
+---------------------------------------
+
+INSERT INTO  Adds new rows.
+VALUES       Supplies values for an insert.
+UPDATE       Changes existing rows.
+SET          Specifies values to change.
+DELETE FROM  Deletes rows.
+
+Example:
+
+  UPDATE customers
+  SET phone = '123-456-7890'
+  WHERE customerNumber = 103;
+
+This changes the phone number for customer 103.
+
+Warning: UPDATE or DELETE without a WHERE clause affects all rows.
+Check the matching rows with SELECT before changing or deleting them.
+
+
+5. GROUPING AND CALCULATIONS
+---------------------------
+
+GROUP BY     Groups rows for calculations.
+HAVING       Filters grouped results.
+COUNT()      Counts rows or non-NULL values.
+SUM()        Adds values.
+AVG()        Calculates the average.
+MIN()        Finds the smallest value.
+MAX()        Finds the largest value.
+
+The items with parentheses are functions rather than SQL keywords.
+
+Example:
+
+  SELECT country, COUNT(*) AS customer_count
+  FROM customers
+  GROUP BY country
+  HAVING COUNT(*) > 5
+  ORDER BY customer_count DESC;
+
+This counts customers in each country and shows countries with more
+than five customers. WHERE filters individual rows before grouping;
+HAVING filters the groups.
+
+
+6. COMBINING TABLES
+-------------------
+
+JOIN or INNER JOIN  Returns matching rows from both tables.
+LEFT JOIN           Returns all left-table rows, including unmatched ones.
+RIGHT JOIN          Returns all right-table rows, including unmatched ones.
+CROSS JOIN          Returns combinations of rows from both tables.
+ON                  Specifies the join condition.
+UNION               Combines results and removes duplicates.
+UNION ALL           Combines results and keeps duplicates.
+
+Example:
+
+  SELECT c.customerName, o.orderNumber
+  FROM customers AS c
+  JOIN orders AS o
+    ON c.customerNumber = o.customerNumber;
+
+This shows customers and their matching orders. The aliases c and o
+make the table references shorter.
+
+
+7. TABLE STRUCTURE AND CONSTRAINTS
+----------------------------------
+
+PRIMARY KEY    Uniquely identifies each row.
+FOREIGN KEY    Links a column to a key in another table.
+REFERENCES     Specifies the referenced table and column.
+NOT NULL       Requires a value.
+UNIQUE         Prevents duplicate values.
+DEFAULT        Supplies a value when one is omitted.
+CHECK          Defines a condition values must satisfy.
+AUTO_INCREMENT Automatically generates numeric values.
+ADD            Adds a part of a table using ALTER TABLE.
+MODIFY         Changes a column using ALTER TABLE.
+DROP           Removes a part of a table using ALTER TABLE.
+
+
+8. TRANSACTIONS AND CONDITIONAL LOGIC
+-------------------------------------
+
+START TRANSACTION  Begins a transaction.
+COMMIT             Saves transaction changes.
+ROLLBACK           Undoes uncommitted changes.
+SAVEPOINT          Marks a point within a transaction.
+CASE               Returns a value based on conditions.
+WHEN               Specifies a condition in a CASE expression.
+THEN               Specifies the result when a condition is true.
+ELSE               Specifies the result when no condition is true.
+END                Ends a CASE expression.
+
+Transaction example:
+
+  START TRANSACTION;
+
+  UPDATE customers
+  SET phone = '123-456-7890'
+  WHERE customerNumber = 103;
+
+  SELECT customerName, phone
+  FROM customers
+  WHERE customerNumber = 103;
+
+  ROLLBACK;
+
+ROLLBACK undoes the update when the table supports transactions.
+Use COMMIT instead of ROLLBACK to keep the change.
+
+CASE example:
+
+  SELECT customerName, creditLimit,
+         CASE
+             WHEN creditLimit > 100000 THEN 'High'
+             ELSE 'Standard'
+         END AS credit_category
+  FROM customers;
+
+This labels each customer according to their credit limit.
+
+
+SUGGESTED LEARNING ORDER
+------------------------
+
+SELECT -> WHERE -> ORDER BY -> GROUP BY -> JOIN -> INSERT, UPDATE, DELETE
