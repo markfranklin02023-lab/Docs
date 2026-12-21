@@ -1,0 +1,303 @@
+Company - 1
+
+API Testing and Automation
+6. How do you test idempotency in payment APIs when clients retry the same request?
+7. When should a REST API return status 401 Unauthorized instead of 403 Forbidden?
+8. How do you validate API response schemas automatically to catch breaking backend changes early?
+9. What negative edge cases would you test for an API accepting money transfer amounts?
+10. How do you handle asynchronous webhook callbacks in automated API integration test suites?
+
+SQL and Database Testing
+11. Write a SQL query to find duplicate transaction IDs recorded in a payments table.
+12. How do you retrieve the second highest order amount without using the LIMIT clause?
+13. How do you verify database rollback happens correctly after a failed payment transaction?
+14. Why do automated checks compare API responses against database records instead of only UI?
+15. What is the practical difference between INNER JOIN and LEFT JOIN when validating orders?\
+
+
+Company - 2
+
+🔹 𝗥𝗼𝘂𝗻𝗱 𝟭: 𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗶𝗼𝗻 - 𝗣𝗹𝗮𝘆𝘄𝗿𝗶𝗴𝗵𝘁, 𝗦𝗲𝗹𝗲𝗻𝗶𝘂𝗺, 𝗔𝗽𝗶
+1. Introduce yourself and walk through your experience in test automation.
+2. What key factors do you consider when selecting an automation tool for a project?
+3. Generate sequence 100, 10, 90, 20, 80, 30 from inputs 100 and 10.
+4. Count occurrences of each character in string e.g. "success" -> s:3, u:1, c:2, e:1.
+5. How do you perform Ctrl + A and right-click operations using Actions class?
+6. How do you intercept and override API network payloads in Playwright?
+7. How do you verify file downloads in headless Chrome execution mode?
+8. How do you execute multi-part file upload API requests in REST Assured?
+9. How do you handle dynamic web tables with infinite scroll pagination controls?
+10. How do you run specific TestNG execution groups selectively via Maven CLI?
+11. How do you handle OAuth token refresh automatically in API regression runs?
+12. How do you automate verification that a confirmation email was sent post registration?
+13. How do you verify CSS properties like element color, font, and layout position?
+
+🔹 𝗥𝗼𝘂𝗻𝗱 𝟮: 𝗔𝗱𝘃𝗮𝗻𝗰𝗲𝗱 𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗶𝗼𝗻
+1. Walk me through your Page Object Model design for single-page applications.
+2. How do you maintain ThreadLocal WebDriver instances for parallel executions?
+3. How do you seed SQL database preconditions prior to executing API test suites?
+4. How do you configure visual comparison checks for dynamic dashboard charts?
+5. How do you set up Azure DevOps build pipeline triggers on pull request creation?
+6. How do you externalize locators into central JSON files for maintenance?
+7. How do you handle flaky test retry mechanisms without ballooning build time?
+8. How do you extract and capture browser console error logs during execution?
+9. How do you handle automating a feature that is not yet fully developed?
+10. How do you execute a 5,000-case regression suite within a strict 4-hour constraint?
+
+
+Company - 3
+
+𝗥𝗼𝘂𝗻𝗱 𝟭 – 𝗧𝗲𝗰𝗵𝗻𝗶𝗰𝗮𝗹 :
+• How would you design a scalable Selenium automation framework using Java and TestNG?
+• Explain the Page is Object Model (POM).
+• How do you manage test execution across different browsers and environments like QA, UAT, and Staging?
+• How do you run parallel tests in TestNG and avoid thread-safety issues?
+• How do you handle dynamic elements with changing IDs ?
+• Can you automate file upload/download in Selenium? What approach or tools do you use?
+• How do you handle alerts, popups, and iframes?
+• How do you capture screenshots on test failures and attach them to Extent Reports?
+• How do you debug flaky or intermittent test failures?
+• Have you worked with Rest Assured or Postman for API automation?
+• How do you validate a JSON response using Java?
+• Different waits in Selenium – when to use implicit, explicit, or fluent waits
+• Difference between Jenkins freestyle jobs and pipeline scripts
+• How to integrate your Selenium suite with Jenkins or GitHub Actions
+• How to implement data-driven testing using Excel, CSV, or JSON
+• Strategies to keep test scripts reusable and maintainable as the project grows
+• Write a Java program to reverse a string or check for a palindrome
+
+𝗥𝗼𝘂𝗻𝗱 𝟮 – 𝗛𝗥 𝗥𝗼𝘂𝗻𝗱 :
+• Salary expectation ?
+• Are you ok with night shift?
+
+Company - 4
+
+5. Explain OOP concepts with automation-framework examples.
+
+Automation / Selenium:
+1. How would you design an automation framework from scratch?
+2. How do you handle dynamic elements?
+3. How do you handle flaky tests?
+4. How would you run your framework in parallel?
+5. How would you automate a complete login/payment workflow?
+
+Playwright:
+1. What is Playwright auto-wait?
+2. How do you handle dynamic elements?
+3. How do you handle multiple tabs?
+4. How do you handle file upload/download?
+5. How do you implement fixtures?
+6. How do you execute Playwright tests in parallel?
+
+API:
+1. How do you validate API response status codes and response body?
+2. How do you extract a value from one API response and use it in another request?
+3. How would you test an API when a new field is added to the response?
+4. How would you validate negative API scenarios?
+
+CI/CD:
+1. Explain your CI/CD execution flow.
+2. How do you investigate a test that passes locally but fails in CI?
+3. How do you handle failed tests in a pipeline?
+
+SQL:
+1. Find the second-highest salary.
+2. Find duplicate records.
+3. Find employees who never placed an order.
+4. Explain different types of joins.
+
+
+Company - 5
+
+1. What is the difference between SOAP and REST APIs? Which have you tested?
+2. How do you validate API responses using RestAssured in Java?
+3. What is the difference between GET, POST, PUT, and DELETE HTTP methods?
+4.How do you handle authentication (Basic Auth, OAuth, Bearer Token) in API testing?
+5. What is JSON Path and how do you use it to extract values from API responses?
+6. Explain the difference between Selenium WebDriver and Selenium Grid.
+7. What are the different types of locators in Selenium and which is most reliable?
+8. How do you handle dropdowns in Selenium - the Select class vs Action class?
+9. What is the difference between driver.close() and driver.quit()?
+10. How do you parameterize test cases in TestNG using @DataProvider?
+11. What is the use of the @Factory annotation in TestNG?
+12. How do you handle alerts, pop-ups, and iframes in Selenium?
+13. What is Response Time validation, and how do you implement it in RestAssured?
+14. Explain the term "Idempotent" in the context of REST APIs. 
+15. What is the role of Status Codes (200, 201, 400, 401, 404, 500) in API testing?
+16. How do you integrate API test results into an Extent Report?
+17. What is the difference between Regression Testing and Retesting?
+18. How do you manage test data for API tests - inline, external file, or database?
+
+Company - 6
+
+Round 1: Technical Round
+
+1. Can you explain the automation framework you worked on in your recent project?
+2. Was the framework already available, or were you involved in designing it from scratch?
+3. What type of framework did you use - Data Driven, Hybrid, BDD, or POM?
+4. What tools and technologies were part of your automation stack?
+5. Why did your team choose that framework structure?
+6. What are the main components of an API request?
+7. Which HTTP methods have you worked with?
+8. What authentication methods have you used in API testing?
+9. How do you validate API responses?
+10. How do you compare API response data with database data?
+11. How do you handle 50+ APIs efficiently in Postman?
+12. How do you manage different environments like QA, UAT, and Production in Postman?
+13. How do you avoid hardcoding values in API requests?
+14. Can you explain API chaining with an example?
+15. How would you perform a sequence like GET -> POST -> PUT in automation?
+16. Where do you store environment-specific values in your framework?
+17. How do you pass dynamic parameters during runtime?
+18. If a change happens only in the Account Details module, how do you decide what to test?
+19. How do you run only smoke or regression tests?
+20. Do you configure execution at class level or XML level?
+21. How do you separate UI and API tests in the same framework?
+22. Write a program to reverse a string without using built-in functions. Handle irregular spaces while reversing a string.
+ Example input: "B a n g a l o r e"
+23. Can you explain your logic before writing the code?
+24. A test passes locally but fails in Jenkins. How would you debug it?
+25. Your automation script fails because the UI changed. What would you do?
+26. The login page takes longer than expected to load. How would you handle it?
+27. One test case passes individually but fails in suite execution. Why?
+28. How do you handle unstable test environments?
+
+Company - 7
+
+1- Please introduce yourself along with your work experience.
+2- Tell me about your recent project.
+3- Tell me about your LOS project.
+4- What are the different phases of the Software Testing Life Cycle, and what are the deliverables of each phase?
+5- What is the difference between retesting and regression testing?
+6- What is a defect management process?
+7- What are the parameters of a test plan?
+8- How do you derive the Requirement Traceability Matrix (RTM)?
+9- Are you actually doing RTM in your project, or do you just know about it?
+10- Can you tell me any critical scenario you have tested in your current application?
+11- Are you working as an individual contributor?
+12- What kind of reviews do you conduct?
+13- Which automation framework are you currently using?
+14- Tell me the architecture of your automation framework in brief.
+15- For UI automation, which tools/framework are you using?
+16- How do you handle dynamic elements in your application?
+17- Suppose I want to drag and drop different elements from one page to another. How will you automate this scenario?
+18- What set of reports have you generated?
+19- If I want to configure some other set of reports, how will you configure them?
+20- Can you give me an example from your framework where you implemented method overloading and method overriding?
+21- In your Selenium framework, what collections have you used?
+22- What HTTP methods have you mostly used in API testing?
+23- What response codes have you tested?
+24- Suppose I have a GET request, and its response contains an Account ID. I want to use that Account ID in a subsequent POST request. How will you do that?
+25- What exactly are the validation scenarios you have tested as part of database testing?
+26- Have you validated data between your middle layer and database, API versus database?
+27- I have a table and I want to retrieve the duplicate records from the table. How will you create a SQL query for this?
+28- Suppose I have two tables, one is Employee and one is Order. I want to find the name of the employees who have never placed an order. How will you do this?
+29- Do you have any exposure to domains like healthcare, including claims processing, enrollment, and provider management?
+30- Do you have any exposure to C#?
+31- What challenges have you faced so far in your career, particularly in manual testing, automation, and API testing, and how did you overcome them?
+
+Company -8
+
+🔹 PLAYWRIGHT + TYPESCRIPT
+• 01) Explain Playwright architecture and browser communication.
+• 02) How do TypeScript generics improve framework design?
+• 03) How do you handle dynamic locators and strict-mode violations?
+• 04) How does auto-waiting work, and when can tests still fail?
+• 05) How do fixtures and browser contexts support test isolation?
+• 06) How do you validate APIs using Playwright?
+• 07) How do you optimize parallel execution without test conflicts?
+• 08) How do you debug failures using Trace Viewer?
+• 09) How do you configure screenshots and videos on failure?
+• 10) How do you identify and eliminate flaky tests?
+
+🔹 SELENIUM
+• 15) What improvements does Selenium 4 introduce?
+• 16) How do you handle dynamic elements and stale references?
+• 17) When do you use implicit, explicit and fluent waits?
+• 18) How do you automate Actions, frames and multiple windows?
+• 19) How do you configure Selenium Grid for parallel execution?
+• 20) How do you diagnose intermittent Selenium failures?
+
+🔹 API TESTING + REST ASSURED
+• 24) How do you design reusable REST API automation?
+• 25) How do you validate HTTP methods, status codes and headers?
+• 26) How do you test OAuth2, JWT and token refresh flows?
+• 27) How do you validate responses, JSON paths and schemas?
+• 28) How do serialization and deserialization simplify API testing?
+• 29) How do you debug API failures and design reusable request specifications
+
+🔹 CODING + SCENARIO-BASED QUESTIONS
+• 32) Write Java logic to find duplicate elements in an array.
+• 33) Find the first non-repeating character in a string.
+• 34) How would you debug a flaky test failing only in CI/CD?
+• 35) What would you investigate if an entire test suite suddenly failed?
+• 36) How do you manage test data conflicts during parallel runs?
+• 37) How would you investigate a production defect missed by automation?
+
+Company - 9
+
+🔹 L1 – Technical Round
+1. Explain Agile methodology and ceremonies.
+2. Give an example of a high-severity, low-priority defect.
+3. Explain important login page test scenarios.
+4. Date field validation – positive and negative scenarios.
+5. Important points to consider while reporting a defect.
+6. Day-to-day responsibilities of a QA Engineer.
+7. Explain your automation framework architecture and tools.
+8. Method overloading vs overriding with framework examples.
+9. Write a Java program to count duplicate characters in a string.
+10. Selenium waits and their types.
+11. Explain SQL GROUP BY and JOINs.
+12. Explain your current project, workflow and responsibilities.
+13. How would you manage testing with only four days and limited resources?
+14. How would you communicate a defect found in a teammate's module?
+15. Would you take ownership of a defect outside your assigned user story?
+16. How would you handle a defect reproducible in UAT but not in Dev or QA?
+
+————————————
+
+🔹 L2 – Technical + Managerial Round
+1. Self-introduction and professional experience.
+2. Explain your current project architecture and responsibilities.
+3. Agile ceremonies, SDLC and your role in each.
+4. Challenges while working with teammates and onsite teams.
+5. Explain your automation framework architecture.
+6. Cucumber Gherkin keywords with examples.
+7. How do you troubleshoot flaky test cases?
+8. XML test data handling in automation.
+9. API testing and important validations.
+10. SQL JOINs, Primary Key, Unique ID and finding names starting with 'S'.
+11. JMeter experience and performance testing metrics.
+12. How would you automate an unfamiliar application?
+13. Would you accept manual testing responsibilities as an SDET? Why?
+14. How would you justify a defect when the developer disagrees and management is unfamiliar with the requirement?
+15. Explain the complete defect life cycle.
+16. Experience with AI tools like Kiro and validating AI-generated output.
+17. Test case writing, RTM management and Jira dashboards.
+18. SQL query-based questions.
+19. Why should we hire you as an SDET?
+
+Company - 10
+
+𝗥𝗼𝘂𝗻𝗱 𝟭 – 𝗧𝗲𝗰𝗵𝗻𝗶𝗰𝗮𝗹 :
+• How would you design a scalable Selenium automation framework using Java and TestNG?
+• Explain the Page is Object Model (POM).
+• How do you manage test execution across different browsers and environments like QA, UAT, and Staging?
+• How do you run parallel tests in TestNG and avoid thread-safety issues?
+• How do you handle dynamic elements with changing IDs ?
+• Can you automate file upload/download in Selenium? What approach or tools do you use?
+• How do you handle alerts, popups, and iframes?
+• How do you capture screenshots on test failures and attach them to Extent Reports?
+• How do you debug flaky or intermittent test failures?
+• Have you worked with Rest Assured or Postman for API automation?
+• How do you validate a JSON response using Java?
+• Different waits in Selenium – when to use implicit, explicit, or fluent waits
+• Difference between Jenkins freestyle jobs and pipeline scripts
+• How to integrate your Selenium suite with Jenkins or GitHub Actions
+• How to implement data-driven testing using Excel, CSV, or JSON
+• Strategies to keep test scripts reusable and maintainable as the project grows
+• Write a Java program to reverse a string or check for a palindrome
+
+𝗥𝗼𝘂𝗻𝗱 𝟮 – 𝗛𝗥 𝗥𝗼𝘂𝗻𝗱 :
+• Salary expectation ?
+• Are you ok with night shift?
