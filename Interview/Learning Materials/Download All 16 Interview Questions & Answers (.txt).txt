@@ -1,0 +1,380 @@
+MARK FRANKLIN - QA AUTOMATION ENGINEER
+16 MOCK INTERVIEW QUESTIONS WITH ANSWERS
+Prepared for interview revision | 22 December 2026
+
+Note: These are corrected study answers based on the 16 questions discussed. Adapt them to your actual experience; do not claim tools or project work you have not performed.
+
+============================================================
+Q1. Introduce yourself and explain your automation experience.
+============================================================
+ANSWER:
+Good morning, and thank you for giving me this opportunity.
+
+My name is Mark Franklin. I completed my Bachelor of Engineering in Computer Science in 2023.
+I have approximately 3.5 years of experience in test automation, and I'm currently working as an Automation Engineer at L&T Technology Services, supporting Caterpillar.
+
+My primary expertise is Python-based test automation across web applications, mobile web applications, and Hardware-in-the-Loop environments.
+
+In my current project, VisionLink Automation, I've worked on developing and maintaining automated test scripts for end-to-end functional and regression testing.
+
+For web automation, I've worked with Python, Robot Framework, and Selenium. Our framework follows a modular structure with separate components for configuration, test data, reusable Python libraries, and test cases.
+
+I've developed reusable Python functions that are exposed as Robot Framework keywords. This allows us to maintain the core automation logic in Python while writing readable, keyword-driven test cases in Robot Framework.
+
+I've also worked on mobile web automation using Python and pytest, where test scenarios are organized into individual test functions and executed through pytest.
+
+Additionally, I have experience automating dSPACE ControlDesk test scenarios in HIL environments using Python.
+
+Alongside my automation experience, I've been expanding my skills in API testing and SQL-based database validation.
+
+My key strengths are Python programming, reusable automation development, debugging, and solving automation challenges.
+
+I'm now looking for an opportunity where I can further apply my Python automation skills while strengthening my expertise in pytest, API testing, and data validation.
+
+
+============================================================
+Q2. How would you design a Python, Selenium and pytest framework?
+============================================================
+ANSWER:
+Use a modular Page Object Model structure:
+
+framework/
+  config/settings.py
+  data/test_data.json
+  pages/login_page.py
+  pages/dashboard_page.py
+  tests/test_login.py
+  tests/test_dashboard.py
+  utils/helpers.py
+  reports/
+  conftest.py
+  pytest.ini
+  requirements.txt
+
+If I were assigned to develop an automation framework from scratch using Python, Selenium, and pytest, I would follow a modular architecture based on the Page Object Model.
+First, I would create a configuration folder to maintain environment-specific configurations, such as application URLs, browser settings, and execution environments.
+Next, I would create a test data folder to maintain input data separately from automation scripts. Depending on the requirements, I could use JSON, CSV, or Excel files.
+I would then create a pages folder where each application page would have a corresponding Python class. For example, LoginPage, DashboardPage, and ReportsPage.
+Each page class would contain its web element locators and reusable methods for interacting with those elements.
+Next, I would create a tests folder containing pytest test modules. These tests would call reusable methods from the page classes and perform assertions to validate expected behavior.
+I would use conftest.py to define common fixtures for browser initialization, setup, teardown, and shared test dependencies.
+
+For reporting, I would integrate pytest-html to generate execution reports.
+For parallel execution, I would use pytest-xdist, which allows tests to execute across multiple worker processes.
+Finally, I would integrate the framework with Azure DevOps pipelines for automated regression execution and reporting.
+
+This architecture would improve code reusability, maintainability, scalability, and test execution efficiency.
+============================================================
+Q3. How would you set up browsers, failure screenshots and parallel tests?
+============================================================
+ANSWER:
+Use a function-scoped fixture so each test gets its own browser:
+
+import pytest
+from selenium import webdriver
+
+@pytest.fixture(scope="function")
+def driver():
+    browser = webdriver.Chrome()
+    yield browser
+    browser.quit()
+
+Code before yield is setup; after yield is teardown. For screenshots on assertion failures, use pytest_runtest_makereport and the active driver, save unique filenames, and optionally attach them to pytest-html. The hook must account for failure phase and driver availability. Execute four workers using:
+
+pytest -n 4
+
+Each worker needs isolated browser state, test accounts and data. One failed test normally does not stop the others unless fail-fast options are enabled.
+
+============================================================
+Q4. Process API transactions: successful IDs, total amount, highest successful ID and failed count.
+============================================================
+ANSWER:
+transactions = [
+    {"id": 101, "amount": 500, "status": "success"},
+    {"id": 102, "amount": 200, "status": "failed"},
+    {"id": 103, "amount": 700, "status": "success"},
+    {"id": 104, "amount": 300, "status": "success"},
+    {"id": 105, "amount": 400, "status": "failed"}
+]
+successful = [t for t in transactions if t["status"] == "success"]
+result = {
+    "successful_transactions": [t["id"] for t in successful],
+    "total_success_amount": sum(t["amount"] for t in successful),
+    "highest_transaction": max(successful, key=lambda t: t["amount"])["id"] if successful else None,
+    "failed_count": sum(1 for t in transactions if t["status"] == "failed")
+}
+print(result)
+
+Expected: IDs [101, 103, 104], total 1500, highest ID 103, failed 2. Empty list yields [], 0, None, 0.
+
+============================================================
+Q5. Filter IT employees, sum salaries, find second-highest distinct salary employee and department counts.
+============================================================
+ANSWER:
+employees = [
+    {"id": 1, "name": "Arun", "salary": 50000, "department": "IT"},
+    {"id": 2, "name": "Bala", "salary": 60000, "department": "HR"},
+    {"id": 3, "name": "Charan", "salary": 75000, "department": "IT"},
+    {"id": 4, "name": "David", "salary": 45000, "department": "Finance"},
+    {"id": 5, "name": "Eshan", "salary": 65000, "department": "IT"}
+]
+it = [e for e in employees if e["department"] == "IT"]
+salaries = sorted({e["salary"] for e in employees}, reverse=True)
+second = salaries[1] if len(salaries) >= 2 else None
+counts = {}
+for e in employees:
+    dept = e["department"]
+    counts[dept] = counts.get(dept, 0) + 1
+result = {
+    "IT_employees": [e["name"] for e in it],
+    "IT_total_salary": sum(e["salary"] for e in it),
+    "second_highest_salary_employee": next((e["name"] for e in employees if e["salary"] == second), None),
+    "department_count": counts
+}
+print(result)
+
+Expected: IT employees Arun, Charan, Eshan; total 190000; second-highest Eshan; counts IT 3, HR 1, Finance 1. If multiple employees tie for the second-highest distinct salary, decide whether to return all of them.
+
+============================================================
+Q6. Find the second-highest distinct salary in SQL and per department.
+============================================================
+ANSWER:
+SELECT MAX(salary)
+FROM employees
+WHERE salary < (SELECT MAX(salary) FROM employees);
+
+Department-wise:
+SELECT department, salary
+FROM (
+    SELECT department, salary,
+           DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS salary_rank
+    FROM employees
+) ranked
+WHERE salary_rank = 2;
+
+MAX with a subquery finds the next distinct salary below the maximum. DENSE_RANK handles tied salaries without gaps. Use DISTINCT if you want only one row per department/salary rather than duplicate rows for tied employees.
+
+============================================================
+Q7. Explain ROW_NUMBER(), RANK() and DENSE_RANK().
+============================================================
+ANSWER:
+For salaries ordered descending: 75000, 75000, 65000, 50000
+ROW_NUMBER: 1, 2, 3, 4
+RANK:       1, 1, 3, 4
+DENSE_RANK: 1, 1, 2, 3
+
+ROW_NUMBER assigns a unique number per row; tied rows need a secondary sort for deterministic order. RANK assigns the same rank for ties and leaves gaps. DENSE_RANK assigns the same rank for ties with no gaps. Use DENSE_RANK to find the second-highest distinct salary.
+
+============================================================
+Q8. How do you validate source and target ETL tables?
+============================================================
+ANSWER:
+Count records:
+SELECT COUNT(*) FROM source_employees;
+SELECT COUNT(*) FROM target_employees;
+
+Find source records missing from target:
+SELECT s.* FROM source_employees s
+LEFT JOIN target_employees t ON s.emp_id = t.emp_id
+WHERE t.emp_id IS NULL;
+
+Find extra target records:
+SELECT t.* FROM target_employees t
+LEFT JOIN source_employees s ON t.emp_id = s.emp_id
+WHERE s.emp_id IS NULL;
+
+Find salary mismatches in MySQL (null-safe comparison):
+SELECT s.emp_id, s.salary AS source_salary, t.salary AS target_salary
+FROM source_employees s
+JOIN target_employees t ON s.emp_id = t.emp_id
+WHERE NOT (s.salary <=> t.salary);
+
+Also validate NULLs in mandatory fields, duplicates, transformation rules and aggregate totals. Equal row counts do not guarantee identical records. This is a conceptual answer, not a claim of production ETL experience.
+
+============================================================
+Q9. How do you connect Python to MySQL and run a query?
+============================================================
+ANSWER:
+import mysql.connector
+
+connection = None
+cursor = None
+try:
+    connection = mysql.connector.connect(
+        host="localhost", user="root", password="your_password", database="employee_db"
+    )
+    cursor = connection.cursor()
+    cursor.execute("SELECT * FROM employees")
+    rows = cursor.fetchall()
+    for row in rows:
+        print(row)
+except mysql.connector.Error as error:
+    print(f"Database error: {error}")
+finally:
+    if cursor is not None:
+        cursor.close()
+    if connection is not None and connection.is_connected():
+        connection.close()
+
+During my onboarding training, I worked on a mini-project involving Python and MySQL database connectivity.
+
+The implementation involved establishing a database connection using server details, database credentials, and the database name.
+
+Once the connection was established, SQL queries could be executed using Python, and the results could be retrieved for further processing and validation.
+
+I also worked with exception handling to manage potential database connectivity failures.
+
+My database automation experience is currently at a foundational level, and I haven't yet worked on production ETL testing.
+
+However, I'm familiar with the overall approach and am actively improving my SQL and Python database testing skills.
+
+============================================================
+Q10. How would you test a POST /api/users endpoint in Postman?
+============================================================
+ANSWER:
+Select POST, enter the URL, set Content-Type: application/json, configure required authentication, add the JSON request body and send. Validate the status defined by the API contract (201 Created is common), response fields, types, schema, ID, response time and persistence where required.
+
+Postman tests:
+pm.test("Created", () => pm.response.to.have.status(201));
+const body = pm.response.json();
+pm.test("Correct fields", () => {
+    pm.expect(body.name).to.eql("Mark");
+    pm.expect(body.email).to.eql("mark@example.com");
+    pm.expect(body.status).to.eql("active");
+    pm.expect(body.id).to.be.a("number");
+});
+
+Negative cases: missing name/email, invalid email, duplicate email, missing authentication, insufficient permissions, malformed JSON. Status codes must follow the API specification. If persistence is part of the contract and the user is not saved, the end-to-end test fails even if HTTP 201 was returned.
+
+============================================================
+Q11. How would you investigate intermittent HTTP 500 errors in a login API?
+============================================================
+ANSWER:
+Reproduce repeatedly and record failure frequency (example: 15 failures out of 100). Compare success and failure request URL, method, sanitized headers, payload, response body, timing, environment, timestamp and correlation ID. Test sequentially and in parallel. Check application logs, backend exceptions, database connection pools, dependencies and load. Use retries only where safe and specified, and never hide the original failure. Report reproduction steps, impact, frequency and evidence. Never log passwords or tokens.
+
+============================================================
+Q12. Why does an API work in Postman but intermittently fail in pytest?
+============================================================
+ANSWER:
+First compare the actual outgoing requests: endpoint, headers, cookies, authentication, JSON serialization, timeout and request rate. Then compare sequential vs parallel runs:
+pytest tests/test_login.py -n 0
+pytest tests/test_login.py -n 4
+
+Inspect shared sessions, shared test users, state mutations and concurrency. If equivalent requests fail only under load, investigate backend concurrency and resource limits. A 500 response does not by itself prove the Python test code is defective.
+
+============================================================
+Q13. How do you run smoke and regression suites in pytest?
+============================================================
+ANSWER:
+Use markers, not fixtures, to categorize tests:
+
+import pytest
+
+@pytest.mark.smoke
+@pytest.mark.regression
+def test_login():
+    assert True
+
+@pytest.mark.regression
+def test_reports():
+    assert True
+
+pytest.ini:
+[pytest]
+markers =
+    smoke: Critical smoke tests
+    regression: Regression tests
+
+Commands:
+pytest -m smoke
+pytest -m regression
+pytest -m "smoke and regression"
+
+A test can have both markers and run in both suites.
+
+In pytest, I would categorize smoke and regression test cases using custom markers.
+
+I would define markers such as @pytest.mark.smoke and @pytest.mark.regression above the respective test functions.
+
+I would register these markers in pytest.ini.
+
+To execute only smoke tests, I would use pytest -m smoke.
+
+To execute regression tests, I would use pytest -m regression.
+
+If a test belongs to both categories, I would apply both markers so that the test can be included in either execution suite.
+
+This approach provides better flexibility and maintainability than separating tests exclusively into folders.
+
+============================================================
+Q14. Explain pytest fixture scopes, autouse, yield and return.
+============================================================
+ANSWER:
+Scopes: function (per test), class (per test class), module (per file), package (per package), session (per test session). If 100 tests across 10 modules all use a fixture in a single process, function scope runs 100 times, module scope 10 times, session scope once. With pytest-xdist, session-scoped fixtures generally run once per worker.
+
+@pytest.fixture(scope="session", autouse=True)
+def setup_database():
+    print("Connecting")
+    yield
+    print("Closing")
+
+Autouse activates a fixture automatically within its visibility. Code before yield performs setup; code after yield performs teardown. A return-based fixture supplies a value but cannot continue to post-test teardown in the same function.
+
+============================================================
+Q15. List vs tuple; shallow vs deep copy; is vs ==.
+============================================================
+ANSWER:
+List is mutable: values = [1, 2]; values.append(3)
+Tuple is immutable: values = (1, 2)
+
+import copy
+original = [[1, 2], [3, 4]]
+shallow = copy.copy(original)
+deep = copy.deepcopy(original)
+
+A shallow copy makes a new outer object but shares references to nested objects; a deep copy recursively copies nested objects. Deep copy is useful for independent nested JSON test payloads.
+
+a = [10, 20]
+b = [10, 20]
+print(a == b)  # True: equal values
+print(a is b)  # False: distinct objects
+
+Use == for value assertions and is None for identity comparison to None. Do not assume separately assigned small integers have different identities.
+
+============================================================
+Q16. Find duplicate IDs, frequency and unique IDs preserving order.
+============================================================
+ANSWER:
+user_ids = [101, 102, 103, 102, 104, 105, 103, 106]
+frequency = {}
+unique_ids = []
+duplicate_ids = []
+
+for user_id in user_ids:
+    if user_id not in frequency:
+        frequency[user_id] = 1
+        unique_ids.append(user_id)
+    else:
+        frequency[user_id] += 1
+        if frequency[user_id] == 2:
+            duplicate_ids.append(user_id)
+
+result = {
+    "duplicate_ids": duplicate_ids,
+    "frequency": frequency,
+    "unique_ids": unique_ids
+}
+print(result)
+
+Expected duplicate_ids [102, 103]; unique_ids [101, 102, 103, 104, 105, 106]; counts 101:1, 102:2, 103:2, 104:1, 105:1, 106:1. Average time O(n), space O(n). Do not sort or convert directly to a set if original order must be preserved.
+
+============================================================
+LAST-MINUTE PRIORITIES
+============================================================
+1. Python: practice coding lists, dictionaries, duplicates, aggregation and edge cases.
+2. pytest: fixtures, scopes, markers, parametrization, conftest.py and xdist.
+3. SQL: joins, GROUP BY/HAVING, subqueries and DENSE_RANK.
+4. API: request setup, response assertions, negative cases and persistence checks.
+5. Answer with concept -> implementation -> project example; distinguish real experience from learning.
+
+END OF DOCUMENT
